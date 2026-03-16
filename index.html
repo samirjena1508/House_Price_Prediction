@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>AI House Price Predictor</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="main-container">
+
+<div class="card">
+
+<h1>🏠 AI House Price Predictor</h1>
+<p class="subtitle">Predict property value using Machine Learning</p>
+
+<form id="predictForm">
+
+<div class="input-group">
+<label>Area (sqft)</label>
+<input type="number" name="area" placeholder="Enter area" required>
+</div>
+
+<div class="input-group">
+<label>Bedrooms</label>
+<input type="number" name="bedrooms" placeholder="Enter bedrooms" required>
+</div>
+
+<div class="input-group">
+<label>Bathrooms</label>
+<input type="number" name="bathrooms" placeholder="Enter bathrooms" required>
+</div>
+
+<div class="input-group">
+<label>Location</label>
+
+<select name="location">
+{% for loc in locations %}
+<option value="{{loc}}">{{loc}}</option>
+{% endfor %}
+</select>
+
+</div>
+
+<button type="submit">Predict Price</button>
+
+</form>
+
+<div class="result-card">
+<h2 id="result"></h2>
+</div>
+
+</div>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
